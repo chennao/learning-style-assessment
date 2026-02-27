@@ -9,21 +9,53 @@
     <section v-else-if="step === 'quiz'" class="card">
       <header class="quiz-header">
         <h2>在线测评</h2>
-        <span>{{ currentIndex + 1 }}/{{ questions.length }}</span>
+        <span>第 {{ currentPage + 1 }} / {{ totalPages }} 页</span>
       </header>
 
       <div class="progress-wrap">
         <div class="progress" :style="{ width: progress + '%' }"></div>
       </div>
+      <p class="summary">已作答 {{ answeredCount }} / {{ questions.length }}</p>
 
-      <article class="question">{{ currentQuestion?.text }}</article>
+      <div class="page-questions">
+        <article v-for="question in pageQuestions" :key="question.id" class="question-card">
+          <h3 class="question">{{ question.text }}</h3>
+          <div class="actions">
+            <button
+              class="choice"
+              :class="{ selected: answersMap[question.id] === 'A' }"
+              @click="selectChoice(question.id, 'A')"
+            >
+              {{ question.optionA }}
+            </button>
+            <button
+              class="choice"
+              :class="{ selected: answersMap[question.id] === 'B' }"
+              @click="selectChoice(question.id, 'B')"
+            >
+              {{ question.optionB }}
+            </button>
+          </div>
+        </article>
+      </div>
 
-      <div class="actions">
-        <button class="choice" @click="selectChoice('A')">
-          {{ currentQuestion?.optionA }}
+      <div class="pager-actions">
+        <button class="choice" :disabled="currentPage === 0" @click="goPreviousPage">上一页</button>
+        <button
+          v-if="currentPage < totalPages - 1"
+          class="primary"
+          :disabled="!isCurrentPageAnswered"
+          @click="goNextPage"
+        >
+          下一页
         </button>
-        <button class="choice" @click="selectChoice('B')">
-          {{ currentQuestion?.optionB }}
+        <button
+          v-else
+          class="primary"
+          :disabled="!canSubmit"
+          @click="submitAll"
+        >
+          提交
         </button>
       </div>
     </section>
@@ -66,51 +98,89 @@ import { computed, ref } from "vue";
 import { fetchQuestions, submitAnswers } from "./api";
 import ResultChart from "./components/ResultChart.vue";
 
+const PAGE_SIZE = 4;
 const step = ref("start");
 const questions = ref([]);
-const currentIndex = ref(0);
-const answers = ref([]);
+const currentPage = ref(0);
+const answersMap = ref({});
 const result = ref({ dimensions: [], recommendations: [], summary: "" });
 const errorMessage = ref("");
 
-const currentQuestion = computed(() => questions.value[currentIndex.value]);
+const totalPages = computed(() => Math.ceil(questions.value.length / PAGE_SIZE));
+const pageQuestions = computed(() => {
+  const start = currentPage.value * PAGE_SIZE;
+  return questions.value.slice(start, start + PAGE_SIZE);
+});
+const answeredCount = computed(() => Object.keys(answersMap.value).length);
+const isCurrentPageAnswered = computed(() => {
+  if (pageQuestions.value.length === 0) {
+    return false;
+  }
+  return pageQuestions.value.every((question) => Boolean(answersMap.value[question.id]));
+});
+const canSubmit = computed(
+  () => answeredCount.value === questions.value.length && questions.value.length > 0
+);
 const progress = computed(() => {
   if (questions.value.length === 0) {
     return 0;
   }
-  return Math.round(((currentIndex.value + 1) / questions.value.length) * 100);
+  return Math.round((answeredCount.value / questions.value.length) * 100);
 });
 
 async function startAssessment() {
   errorMessage.value = "";
   try {
     const data = await fetchQuestions();
-    questions.value = data.items;
-    answers.value = [];
-    currentIndex.value = 0;
+    questions.value = [...data.items].sort((a, b) => a.id - b.id);
+    answersMap.value = {};
+    currentPage.value = 0;
     step.value = "quiz";
   } catch (error) {
     errorMessage.value = error.message;
   }
 }
 
-async function selectChoice(choice) {
-  const question = currentQuestion.value;
-  if (!question) {
+function selectChoice(questionId, choice) {
+  answersMap.value = {
+    ...answersMap.value,
+    [questionId]: choice,
+  };
+}
+
+function goPreviousPage() {
+  if (currentPage.value === 0) {
     return;
   }
+  currentPage.value -= 1;
+}
 
-  answers.value.push({ questionId: question.id, choice });
+function goNextPage() {
+  if (!isCurrentPageAnswered.value) {
+    errorMessage.value = "请先完成本页4道题后再进入下一页。";
+    return;
+  }
+  errorMessage.value = "";
+  if (currentPage.value < totalPages.value - 1) {
+    currentPage.value += 1;
+  }
+}
 
-  if (currentIndex.value < questions.value.length - 1) {
-    currentIndex.value += 1;
+async function submitAll() {
+  if (!canSubmit.value) {
+    errorMessage.value = "请先完成全部题目后再提交。";
     return;
   }
 
   step.value = "loading";
   errorMessage.value = "";
+
+  const orderedAnswers = Object.entries(answersMap.value)
+    .map(([questionId, choice]) => ({ questionId: Number(questionId), choice }))
+    .sort((a, b) => a.questionId - b.questionId);
+
   try {
-    const data = await submitAnswers(answers.value);
+    const data = await submitAnswers(orderedAnswers);
     result.value = data;
     step.value = "result";
   } catch (error) {
@@ -122,8 +192,8 @@ async function selectChoice(choice) {
 function resetAssessment() {
   step.value = "start";
   questions.value = [];
-  currentIndex.value = 0;
-  answers.value = [];
+  currentPage.value = 0;
+  answersMap.value = {};
   result.value = { dimensions: [], recommendations: [], summary: "" };
   errorMessage.value = "";
 }

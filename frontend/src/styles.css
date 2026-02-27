@@ -59,6 +59,17 @@ body {
   gap: 12px;
 }
 
+.page-questions {
+  display: grid;
+  gap: 14px;
+}
+
+.question-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+}
+
 button {
   border: none;
   border-radius: 10px;
@@ -76,9 +87,26 @@ button {
   background: #eef2ff;
 }
 
+.choice.selected {
+  background: #dbeafe;
+  border: 1px solid #2563eb;
+}
+
 .primary {
   background: #2563eb;
   color: #ffffff;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pager-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .summary {

@@ -1,0 +1,491 @@
+{
+  "questionnaire_name": "Felder-Solomon Index of Learning Styles (ILS)",
+  "questionnaire_name_cn": "所罗门学习风格量表（ILS）",
+  "total_questions": 44,
+  "questions": [
+    {
+      "question_id": 1,
+      "question_en": "I understand something better after I (a) try it out. (b) think it through.",
+      "question_cn": "以下哪种方法更能让我理解一件事物 (a) 实际操作 (b) 仔细思考",
+      "options": [
+        {"option_code": "A", "option_en": "try it out", "option_cn": "实际操作"},
+        {"option_code": "B", "option_en": "think it through", "option_cn": "仔细思考"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 2,
+      "question_en": "I would rather be considered (a) realistic. (b) innovative.",
+      "question_cn": "我更希望别人认为我是 (a) 务实的 (b) 创新的",
+      "options": [
+        {"option_code": "A", "option_en": "realistic", "option_cn": "务实的"},
+        {"option_code": "B", "option_en": "innovative", "option_cn": "创新的"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 3,
+      "question_en": "When I think about what I did yesterday, I am most likely to get (a) a picture. (b) words.",
+      "question_cn": "当我回想昨天做过的事，我最可能 (a) 浮现出完整画面 (b) 用语言或文字描述",
+      "options": [
+        {"option_code": "A", "option_en": "a picture", "option_cn": "浮现出完整画面"},
+        {"option_code": "B", "option_en": "words", "option_cn": "用语言或文字描述"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 4,
+      "question_en": "I tend to (a) understand details of a subject but may be fuzzy about its overall structure. (b) understand the overall structure but may be fuzzy about details.",
+      "question_cn": "我倾向于 (a) 理解事物细节，但对整体结构不太清楚 (b) 理解事物整体结构，但对具体细节不太清楚",
+      "options": [
+        {"option_code": "A", "option_en": "understand details of a subject but may be fuzzy about its overall structure", "option_cn": "理解事物细节，但对整体结构不太清楚"},
+        {"option_code": "B", "option_en": "understand the overall structure but may be fuzzy about details", "option_cn": "理解事物整体结构，但对具体细节不太清楚"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 5,
+      "question_en": "When I am learning something new, it helps me to (a) talk about it. (b) think about it.",
+      "question_cn": "学习新事物时，哪种方法对我更有帮助 (a) 与人讨论 (b) 独自思考",
+      "options": [
+        {"option_code": "A", "option_en": "talk about it", "option_cn": "与人讨论"},
+        {"option_code": "B", "option_en": "think about it", "option_cn": "独自思考"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 6,
+      "question_en": "If I were a teacher, I would rather teach a course (a) that deals with facts and real life situations. (b) that deals with ideas and theories.",
+      "question_cn": "如果我是老师，我更倾向教 (a) 涉及事实与实际生活的课程 (b) 涉及观念与理论的课程",
+      "options": [
+        {"option_code": "A", "option_en": "that deals with facts and real life situations", "option_cn": "涉及事实与实际生活的课程"},
+        {"option_code": "B", "option_en": "that deals with ideas and theories", "option_cn": "涉及观念与理论的课程"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 7,
+      "question_en": "I prefer to get new information in (a) pictures, diagrams, graphs, or maps. (b) written directions or verbal information.",
+      "question_cn": "我偏好通过哪种形式获取新信息 (a) 照片、图表、示意图或地图 (b) 书面说明或口头讲解",
+      "options": [
+        {"option_code": "A", "option_en": "pictures, diagrams, graphs, or maps", "option_cn": "照片、图表、示意图或地图"},
+        {"option_code": "B", "option_en": "written directions or verbal information", "option_cn": "书面说明或口头讲解"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 8,
+      "question_en": "Once I understand (a) all the parts, I understand the whole thing. (b) the whole thing, I see how the parts fit.",
+      "question_cn": "一旦我理解了 (a) 各个部分，就能理解整体 (b) 整体，就能明白各部分如何配合",
+      "options": [
+        {"option_code": "A", "option_en": "all the parts, I understand the whole thing", "option_cn": "各个部分，就能理解整体"},
+        {"option_code": "B", "option_en": "the whole thing, I see how the parts fit", "option_cn": "整体，就能明白各部分如何配合"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 9,
+      "question_en": "In a study group working on difficult material, I am more likely to (a) jump in and contribute ideas. (b) sit back and listen.",
+      "question_cn": "在小组学习中遇到难题时，我更可能 (a) 积极参与、贡献想法 (b) 安静倾听、稍后思考",
+      "options": [
+        {"option_code": "A", "option_en": "jump in and contribute ideas", "option_cn": "积极参与、贡献想法"},
+        {"option_code": "B", "option_en": "sit back and listen", "option_cn": "安静倾听、稍后思考"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 10,
+      "question_en": "I find it easier (a) to learn facts. (b) to learn concepts.",
+      "question_cn": "我觉得更容易 (a) 学习事实 (b) 学习概念",
+      "options": [
+        {"option_code": "A", "option_en": "to learn facts", "option_cn": "学习事实"},
+        {"option_code": "B", "option_en": "to learn concepts", "option_cn": "学习概念"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 11,
+      "question_en": "In a book with lots of pictures and charts, I am likely to (a) look over the pictures and charts carefully. (b) focus on the written text.",
+      "question_cn": "在有很多插图的书中，我可能会 (a) 仔细看图片和图表 (b) 专注阅读文字内容",
+      "options": [
+        {"option_code": "A", "option_en": "look over the pictures and charts carefully", "option_cn": "仔细看图片和图表"},
+        {"option_code": "B", "option_en": "focus on the written text", "option_cn": "专注阅读文字内容"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 12,
+      "question_en": "When I solve math problems (a) I usually work my way through the problems one step at a time. (b) I often see the overall solution and then figure out the steps.",
+      "question_cn": "解数学题时，我常常 (a) 一步步按步骤推导 (b) 先看到整体解法，再倒推步骤",
+      "options": [
+        {"option_code": "A", "option_en": "I usually work my way through the problems one step at a time", "option_cn": "一步步按步骤推导"},
+        {"option_code": "B", "option_en": "I often see the overall solution and then figure out the steps", "option_cn": "先看到整体解法，再倒推步骤"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 13,
+      "question_en": "In classes I have taken (a) I have usually gotten to know many of the students. (b) I have rarely gotten to know many of the students.",
+      "question_cn": "在我修课的班级里，我通常 (a) 认识很多同学 (b) 很少认识很多同学",
+      "options": [
+        {"option_code": "A", "option_en": "I have usually gotten to know many of the students", "option_cn": "认识很多同学"},
+        {"option_code": "B", "option_en": "I have rarely gotten to know many of the students", "option_cn": "很少认识很多同学"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 14,
+      "question_en": "In reading nonfiction, I prefer (a) something that teaches me new facts or tells me how to do something. (b) something that gives me new ideas to think about.",
+      "question_cn": "阅读非小说类读物时，我偏好 (a) 教我新事实或教我怎么做的内容 (b) 给我新想法、让我思考的内容",
+      "options": [
+        {"option_code": "A", "option_en": "something that teaches me new facts or tells me how to do something", "option_cn": "教我新事实或教我怎么做的内容"},
+        {"option_code": "B", "option_en": "something that gives me new ideas to think about", "option_cn": "给我新想法、让我思考的内容"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 15,
+      "question_en": "I like teachers (a) who put a lot of diagrams on the board. (b) who spend a lot of time explaining.",
+      "question_cn": "我喜欢的老师是 (a) 常在黑板画很多图表的 (b) 花大量时间讲解的",
+      "options": [
+        {"option_code": "A", "option_en": "who put a lot of diagrams on the board", "option_cn": "常在黑板画很多图表的"},
+        {"option_code": "B", "option_en": "who spend a lot of time explaining", "option_cn": "花大量时间讲解的"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 16,
+      "question_en": "When analyzing a story or a novel (a) I think of the incidents and try to put them together to figure out the themes. (b) I just know what the themes are when I finish reading and then I can go back and find the incidents that demonstrate them.",
+      "question_cn": "分析故事或小说时 (a) 我会梳理情节，拼凑出主题 (b) 读完就知道主题，再回头找对应情节",
+      "options": [
+        {"option_code": "A", "option_en": "I think of the incidents and try to put them together to figure out the themes", "option_cn": "我会梳理情节，拼凑出主题"},
+        {"option_code": "B", "option_en": "I just know what the themes are when I finish reading and then I can go back and find the incidents that demonstrate them", "option_cn": "读完就知道主题，再回头找对应情节"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 17,
+      "question_en": "When I start a homework problem, I am more likely to (a) start working on the solution immediately. (b) try to fully understand the problem first.",
+      "question_cn": "开始做一道作业题时，我更可能 (a) 立刻动手解题 (b) 先彻底理解题目",
+      "options": [
+        {"option_code": "A", "option_en": "start working on the solution immediately", "option_cn": "立刻动手解题"},
+        {"option_code": "B", "option_en": "try to fully understand the problem first", "option_cn": "先彻底理解题目"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 18,
+      "question_en": "I prefer the idea of (a) certainty. (b) theory.",
+      "question_cn": "我更喜欢 (a) 确定性 (b) 理论性",
+      "options": [
+        {"option_code": "A", "option_en": "certainty", "option_cn": "确定性"},
+        {"option_code": "B", "option_en": "theory", "option_cn": "理论性"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 19,
+      "question_en": "I remember best (a) what I see. (b) what I hear.",
+      "question_cn": "我最容易记住 (a) 看到的东西 (b) 听到的东西",
+      "options": [
+        {"option_code": "A", "option_en": "what I see", "option_cn": "看到的东西"},
+        {"option_code": "B", "option_en": "what I hear", "option_cn": "听到的东西"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 20,
+      "question_en": "It is more important to me that a teacher (a) present material in clear sequential steps. (b) show me the big picture and connect the material to other subjects.",
+      "question_cn": "对我而言，老师更重要的是 (a) 按清晰步骤呈现内容 (b) 先讲整体框架，再关联其他学科",
+      "options": [
+        {"option_code": "A", "option_en": "present material in clear sequential steps", "option_cn": "按清晰步骤呈现内容"},
+        {"option_code": "B", "option_en": "show me the big picture and connect the material to other subjects", "option_cn": "先讲整体框架，再关联其他学科"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 21,
+      "question_en": "I would rather study (a) in a group. (b) alone.",
+      "question_cn": "我更愿意学习 (a) 和小组一起 (b) 独自进行",
+      "options": [
+        {"option_code": "A", "option_en": "in a group", "option_cn": "和小组一起"},
+        {"option_code": "B", "option_en": "alone", "option_cn": "独自进行"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 22,
+      "question_en": "I am more likely to be considered (a) a careful person. (b) a creative person.",
+      "question_cn": "我更可能被认为是 (a) 细心的人 (b) 有创意的人",
+      "options": [
+        {"option_code": "A", "option_en": "a careful person", "option_cn": "细心的人"},
+        {"option_code": "B", "option_en": "a creative person", "option_cn": "有创意的人"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 23,
+      "question_en": "When I see a diagram or sketch in class, I am most likely to remember (a) the picture. (b) the instructor’s explanation of the picture.",
+      "question_cn": "课堂上看到图表或草图，我最可能记住 (a) 图像本身 (b) 老师对图像的讲解",
+      "options": [
+        {"option_code": "A", "option_en": "the picture", "option_cn": "图像本身"},
+        {"option_code": "B", "option_en": "the instructor’s explanation of the picture", "option_cn": "老师对图像的讲解"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 24,
+      "question_en": "When considering information I have learned (a) I focus on details and miss the big picture. (b) I focus on the big picture and miss the details.",
+      "question_cn": "回顾学过的知识时 (a) 我关注细节，容易忽略整体 (b) 我关注整体，容易忽略细节",
+      "options": [
+        {"option_code": "A", "option_en": "I focus on details and miss the big picture", "option_cn": "我关注细节，容易忽略整体"},
+        {"option_code": "B", "option_en": "I focus on the big picture and miss the details", "option_cn": "我关注整体，容易忽略细节"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 25,
+      "question_en": "I more easily remember (a) something I have done. (b) something I have thought a lot about.",
+      "question_cn": "我更容易记住 (a) 自己做过的事 (b) 反复思考过的事",
+      "options": [
+        {"option_code": "A", "option_en": "something I have done", "option_cn": "自己做过的事"},
+        {"option_code": "B", "option_en": "something I have thought a lot about", "option_cn": "反复思考过的事"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 26,
+      "question_en": "When I have to perform a task, I prefer (a) mastering one way to do it. (b) coming up with new ways to do it.",
+      "question_cn": "执行任务时，我偏好 (a) 掌握一种固定方法 (b) 尝试新方法",
+      "options": [
+        {"option_code": "A", "option_en": "mastering one way to do it", "option_cn": "掌握一种固定方法"},
+        {"option_code": "B", "option_en": "coming up with new ways to do it", "option_cn": "尝试新方法"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 27,
+      "question_en": "When someone shows me data (a) I prefer to see the data in charts or graphs. (b) I prefer to have the data summarized in words.",
+      "question_cn": "有人给我展示数据时 (a) 我更喜欢看图表 (b) 我更喜欢看文字总结",
+      "options": [
+        {"option_code": "A", "option_en": "I prefer to see the data in charts or graphs", "option_cn": "我更喜欢看图表"},
+        {"option_code": "B", "option_en": "I prefer to have the data summarized in words", "option_cn": "我更喜欢看文字总结"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 28,
+      "question_en": "When solving problems in a group, I would be more likely to (a) think of the steps in the solution process. (b) think of possible consequences or applications of the solution in a wide range of areas.",
+      "question_cn": "在小组解决问题时，我更可能 (a) 思考解题步骤 (b) 思考方案的广泛应用与后果",
+      "options": [
+        {"option_code": "A", "option_en": "think of the steps in the solution process", "option_cn": "思考解题步骤"},
+        {"option_code": "B", "option_en": "think of possible consequences or applications of the solution in a wide range of areas", "option_cn": "思考方案的广泛应用与后果"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 29,
+      "question_en": "I prefer to (a) do something physical or active. (b) spend time in quiet thought.",
+      "question_cn": "我更倾向于 (a) 做些实际或活动的事 (b) 安静思考",
+      "options": [
+        {"option_code": "A", "option_en": "do something physical or active", "option_cn": "做些实际或活动的事"},
+        {"option_code": "B", "option_en": "spend time in quiet thought", "option_cn": "安静思考"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 30,
+      "question_en": "I am more likely to choose (a) a set of detailed instructions. (b) a general description of the task.",
+      "question_cn": "我更可能选择 (a) 详细的操作说明 (b) 任务的整体描述",
+      "options": [
+        {"option_code": "A", "option_en": "a set of detailed instructions", "option_cn": "详细的操作说明"},
+        {"option_code": "B", "option_en": "a general description of the task", "option_cn": "任务的整体描述"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 31,
+      "question_en": "When I meet people at a party, I am more likely to remember (a) what they looked like. (b) what they said about themselves.",
+      "question_cn": "在聚会认识人，我更可能记住 (a) 他们的长相 (b) 他们说的话",
+      "options": [
+        {"option_code": "A", "option_en": "what they looked like", "option_cn": "他们的长相"},
+        {"option_code": "B", "option_en": "what they said about themselves", "option_cn": "他们说的话"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 32,
+      "question_en": "When learning from a book, I am more likely to (a) stick closely to the text and read it word for word. (b) skim through the chapters and look for the main ideas.",
+      "question_cn": "从书本学习时，我更可能 (a) 逐字逐句细读文本 (b) 快速浏览章节，抓主要观点",
+      "options": [
+        {"option_code": "A", "option_en": "stick closely to the text and read it word for word", "option_cn": "逐字逐句细读文本"},
+        {"option_code": "B", "option_en": "skim through the chapters and look for the main ideas", "option_cn": "快速浏览章节，抓主要观点"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 33,
+      "question_en": "I tend to (a) express my feelings freely. (b) keep my feelings to myself.",
+      "question_cn": "我倾向于 (a) 自由表达感受 (b) 把感受藏在心里",
+      "options": [
+        {"option_code": "A", "option_en": "express my feelings freely", "option_cn": "自由表达感受"},
+        {"option_code": "B", "option_en": "keep my feelings to myself", "option_cn": "把感受藏在心里"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 34,
+      "question_en": "I get more frustrated by (a) incomplete work. (b) repetitive work.",
+      "question_cn": "我更反感 (a) 未完成的工作 (b) 重复的工作",
+      "options": [
+        {"option_code": "A", "option_en": "incomplete work", "option_cn": "未完成的工作"},
+        {"option_code": "B", "option_en": "repetitive work", "option_cn": "重复的工作"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 35,
+      "question_en": "When I am learning a new subject, I prefer to (a) stay focused on that subject, learning as much about it as I can. (b) try to make connections between that subject and related subjects.",
+      "question_cn": "学习新科目时，我偏好 (a) 专注该科目，尽量学深学透 (b) 尝试建立与其他科目的联系",
+      "options": [
+        {"option_code": "A", "option_en": "stay focused on that subject, learning as much about it as I can", "option_cn": "专注该科目，尽量学深学透"},
+        {"option_code": "B", "option_en": "try to make connections between that subject and related subjects", "option_cn": "尝试建立与其他科目的联系"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 36,
+      "question_en": "I am more likely to be described as (a) an organized person. (b) a creative person.",
+      "question_cn": "我更可能被描述为 (a) 有条理的人 (b) 有创意的人",
+      "options": [
+        {"option_code": "A", "option_en": "an organized person", "option_cn": "有条理的人"},
+        {"option_code": "B", "option_en": "a creative person", "option_cn": "有创意的人"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 37,
+      "question_en": "I prefer courses that emphasize (a) concrete material (facts, data). (b) abstract material (concepts, theories).",
+      "question_cn": "我更喜欢强调 (a) 具体材料（事实、数据）的课程 (b) 抽象材料（概念、理论）的课程",
+      "options": [
+        {"option_code": "A", "option_en": "concrete material (facts, data)", "option_cn": "具体材料（事实、数据）的课程"},
+        {"option_code": "B", "option_en": "abstract material (concepts, theories)", "option_cn": "抽象材料（概念、理论）的课程"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 38,
+      "question_en": "For entertainment, I would rather (a) watch television. (b) read a book.",
+      "question_cn": "休闲时，我更愿意 (a) 看电视 (b) 看书",
+      "options": [
+        {"option_code": "A", "option_en": "watch television", "option_cn": "看电视"},
+        {"option_code": "B", "option_en": "read a book", "option_cn": "看书"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 39,
+      "question_en": "Some teachers start their lectures with an outline of the material to be covered. Such outlines are (a) helpful to me. (b) of little use to me.",
+      "question_cn": "有些老师上课先给大纲，这样的大纲对我 (a) 很有帮助 (b) 用处不大",
+      "options": [
+        {"option_code": "A", "option_en": "helpful to me", "option_cn": "很有帮助"},
+        {"option_code": "B", "option_en": "of little use to me", "option_cn": "用处不大"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 40,
+      "question_en": "When I have to decide on an idea, I prefer to (a) base my decision on details. (b) base my decision on the overall picture.",
+      "question_cn": "做决定时，我更倾向 (a) 基于细节判断 (b) 基于整体判断",
+      "options": [
+        {"option_code": "A", "option_en": "base my decision on details", "option_cn": "基于细节判断"},
+        {"option_code": "B", "option_en": "base my decision on the overall picture", "option_cn": "基于整体判断"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    },
+    {
+      "question_id": 41,
+      "question_en": "I find it easier (a) to memorize things. (b) to understand things.",
+      "question_cn": "我觉得更容易 (a) 记忆事物 (b) 理解事物",
+      "options": [
+        {"option_code": "A", "option_en": "to memorize things", "option_cn": "记忆事物"},
+        {"option_code": "B", "option_en": "to understand things", "option_cn": "理解事物"}
+      ],
+      "dimension_en": "Active – Reflective",
+      "dimension_cn": "活跃型 – 沉思型"
+    },
+    {
+      "question_id": 42,
+      "question_en": "I tend to picture places I have been (a) easily and fairly accurately. (b) with difficulty and without much detail.",
+      "question_cn": "回想去过的地方，我 (a) 能轻松、较准确地想象画面 (b) 很难想象，细节模糊",
+      "options": [
+        {"option_code": "A", "option_en": "easily and fairly accurately", "option_cn": "能轻松、较准确地想象画面"},
+        {"option_code": "B", "option_en": "with difficulty and without much detail", "option_cn": "很难想象，细节模糊"}
+      ],
+      "dimension_en": "Sensing – Intuitive",
+      "dimension_cn": "感悟型 – 直觉型"
+    },
+    {
+      "question_id": 43,
+      "question_en": "When solving problems in a group, I would be more likely to (a) think of the steps in the solution process. (b) think of possible consequences or applications of the solution in a wide range of areas.",
+      "question_cn": "在小组解决问题时，我更可能 (a) 思考解题步骤 (b) 思考方案的广泛应用与后果",
+      "options": [
+        {"option_code": "A", "option_en": "think of the steps in the solution process", "option_cn": "思考解题步骤"},
+        {"option_code": "B", "option_en": "think of possible consequences or applications of the solution in a wide range of areas", "option_cn": "思考方案的广泛应用与后果"}
+      ],
+      "dimension_en": "Visual – Verbal",
+      "dimension_cn": "视觉型 – 言语型"
+    },
+    {
+      "question_id": 44,
+      "question_en": "When I am doing a long assignment, I prefer to (a) finish one part before starting the next. (b) work on different parts at the same time.",
+      "question_cn": "做长周期任务时，我偏好 (a) 完成一部分再开始下一部分 (b) 同时推进不同部分",
+      "options": [
+        {"option_code": "A", "option_en": "finish one part before starting the next", "option_cn": "完成一部分再开始下一部分"},
+        {"option_code": "B", "option_en": "work on different parts at the same time", "option_cn": "同时推进不同部分"}
+      ],
+      "dimension_en": "Sequential – Global",
+      "dimension_cn": "序列型 – 综合型"
+    }
+  ]
+}

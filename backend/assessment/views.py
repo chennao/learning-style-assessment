@@ -15,6 +15,7 @@ def health(request):
 
 @require_GET
 def questions(request):
+    ordered_questions = sorted(QUESTIONS, key=lambda question: question["id"])
     payload = [
         {
             "id": question["id"],
@@ -22,7 +23,7 @@ def questions(request):
             "optionA": question["optionA"],
             "optionB": question["optionB"],
         }
-        for question in QUESTIONS
+        for question in ordered_questions
     ]
     return JsonResponse({"total": len(payload), "items": payload})
 

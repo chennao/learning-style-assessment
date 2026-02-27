@@ -1,21 +1,37 @@
-from dataclasses import dataclass
+import json
+from pathlib import Path
 
 
-@dataclass(frozen=True)
-class DimensionPair:
-    key: str
-    left_trait: str
-    right_trait: str
-    left_label: str
-    right_label: str
-
-
-DIMENSION_PAIRS = [
-    DimensionPair("active_reflective", "active", "reflective", "活跃型", "沉思型"),
-    DimensionPair("sensing_intuitive", "sensing", "intuitive", "感悟型", "直觉型"),
-    DimensionPair("visual_verbal", "visual", "verbal", "视觉型", "言语型"),
-    DimensionPair("sequential_global", "sequential", "global", "序列型", "综合型"),
-]
+DIMENSION_CONFIG = {
+    "活跃型-沉思型": {
+        "key": "active_reflective",
+        "a_trait": "active",
+        "b_trait": "reflective",
+        "left_label": "活跃型",
+        "right_label": "沉思型",
+    },
+    "感悟型-直觉型": {
+        "key": "sensing_intuitive",
+        "a_trait": "sensing",
+        "b_trait": "intuitive",
+        "left_label": "感悟型",
+        "right_label": "直觉型",
+    },
+    "视觉型-言语型": {
+        "key": "visual_verbal",
+        "a_trait": "visual",
+        "b_trait": "verbal",
+        "left_label": "视觉型",
+        "right_label": "言语型",
+    },
+    "序列型-综合型": {
+        "key": "sequential_global",
+        "a_trait": "sequential",
+        "b_trait": "global",
+        "left_label": "序列型",
+        "right_label": "综合型",
+    },
+}
 
 TRAIT_EXPLANATIONS = {
     "active": "你更偏向活跃型，通常通过讨论、实践和即时反馈来强化理解。",
@@ -40,39 +56,52 @@ TRAIT_SUGGESTIONS = {
 }
 
 
-def build_questions() -> list[dict]:
-    questions = []
-    prompts = [
-        "面对新知识时，你通常更倾向于：",
-        "当你准备复习时，你更偏好：",
-        "在课堂或培训中，你更容易被以下方式吸引：",
-        "遇到复杂任务时，你通常会先：",
-        "当学习进度受阻时，你更愿意：",
-        "你认为更高效的学习材料通常是：",
-        "在理解一个主题时，你更常见的路径是：",
-        "你完成学习任务后，通常会：",
-        "对待练习题时，你更偏向：",
-        "在总结阶段，你更倾向于：",
-        "需要长期记忆时，你更常使用：",
-    ]
+def _normalize_dimension(value: str) -> str:
+    return value.replace(" ", "").replace("–", "-").replace("—", "-")
 
-    for pair in DIMENSION_PAIRS:
-        for index in range(11):
-            question_id = len(questions) + 1
-            prompt = prompts[index]
-            questions.append(
-                {
-                    "id": question_id,
-                    "text": f"第{question_id}题：{prompt}",
-                    "optionA": f"A. 更符合{pair.left_label}倾向的方式",
-                    "optionB": f"B. 更符合{pair.right_label}倾向的方式",
-                    "dimension": pair.key,
-                    "a_trait": pair.left_trait,
-                    "b_trait": pair.right_trait,
-                    "left_label": pair.left_label,
-                    "right_label": pair.right_label,
-                }
-            )
+
+def build_questions() -> list[dict]:
+    source_path = Path(__file__).resolve().parents[2] / "docs" / "ILS-question.json"
+    with source_path.open("r", encoding="utf-8") as file:
+        payload = json.load(file)
+
+    official_questions = payload.get("questions", [])
+    if len(official_questions) != 44:
+        raise ValueError("官方题库必须包含44道题。")
+
+    questions = []
+    for expected_id, raw_question in enumerate(official_questions, start=1):
+        question_id = int(raw_question.get("question_id", 0))
+        if question_id != expected_id:
+            raise ValueError(f"官方题库顺序异常：第{expected_id}位题号应为{expected_id}，实际为{question_id}。")
+
+        options = raw_question.get("options", [])
+        option_a = next((item for item in options if item.get("option_code") == "A"), None)
+        option_b = next((item for item in options if item.get("option_code") == "B"), None)
+        if option_a is None or option_b is None:
+            raise ValueError(f"第{question_id}题缺少A/B选项。")
+
+        normalized_dimension = _normalize_dimension(str(raw_question.get("dimension_cn", "")))
+        dimension = DIMENSION_CONFIG.get(normalized_dimension)
+        if dimension is None:
+            raise ValueError(f"第{question_id}题维度无法识别：{raw_question.get('dimension_cn', '')}")
+
+        questions.append(
+            {
+                "id": question_id,
+                "text": f"第{question_id}题：{raw_question.get('question_cn', '')}",
+                "textEn": raw_question.get("question_en", ""),
+                "optionA": f"A. {option_a.get('option_cn', '')}",
+                "optionB": f"B. {option_b.get('option_cn', '')}",
+                "optionAEn": option_a.get("option_en", ""),
+                "optionBEn": option_b.get("option_en", ""),
+                "dimension": dimension["key"],
+                "a_trait": dimension["a_trait"],
+                "b_trait": dimension["b_trait"],
+                "left_label": dimension["left_label"],
+                "right_label": dimension["right_label"],
+            }
+        )
 
     return questions
 
