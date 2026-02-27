@@ -44,6 +44,63 @@ TRAIT_EXPLANATIONS = {
     "global": "你更偏向综合型，通常先把握整体框架再回看细节。",
 }
 
+OFFICIAL_INTERPRETATIONS = {
+    "active": {
+        "labelCn": "活跃型（A）",
+        "labelEn": "Active (A)",
+        "textCn": "学习者偏好通过“做”来理解知识，喜欢讨论、小组合作、动手实践，能立即应用所学内容。",
+        "textEn": "Learners prefer to understand by doing—they enjoy discussions, group work, hands-on practice, and applying what they have learned immediately.",
+    },
+    "reflective": {
+        "labelCn": "沉思型（B）",
+        "labelEn": "Reflective (B)",
+        "textCn": "学习者偏好通过“思考”来理解知识，需要时间反思信息、独立梳理思路，在行动前会充分考虑不同角度。",
+        "textEn": "Learners prefer to understand by thinking—they need time to reflect on information, process ideas independently, and consider different perspectives before acting.",
+    },
+    "sensing": {
+        "labelCn": "感悟型（A）",
+        "labelEn": "Sensing (A)",
+        "textCn": "学习者关注事实、细节和实际应用，偏好具体案例、分步指导和实操技能。",
+        "textEn": "Learners focus on facts, details, and practical applications, preferring concrete examples and step-by-step instructions.",
+    },
+    "intuitive": {
+        "labelCn": "直觉型（B）",
+        "labelEn": "Intuitive (B)",
+        "textCn": "学习者关注概念、理论和观点关联，偏好抽象思考、创新探索和可能性分析。",
+        "textEn": "Learners focus on concepts, theories, and connections between ideas, preferring abstract thinking and innovation.",
+    },
+    "visual": {
+        "labelCn": "视觉型（A）",
+        "labelEn": "Visual (A)",
+        "textCn": "学习者通过图片、图表、示意图、视频等视觉工具记忆和理解知识效果更佳。",
+        "textEn": "Learners remember and understand information best through visual aids such as pictures, diagrams, graphs, charts, and videos.",
+    },
+    "verbal": {
+        "labelCn": "言语型（B）",
+        "labelEn": "Verbal (B)",
+        "textCn": "学习者通过文字、讲解、讨论、阅读等语言信息记忆和理解知识效果更佳。",
+        "textEn": "Learners remember and understand information best through words—written text, verbal explanations, discussions, and reading.",
+    },
+    "sequential": {
+        "labelCn": "序列型（A）",
+        "labelEn": "Sequential (A)",
+        "textCn": "学习者偏好线性、按步骤学习，遵循逻辑顺序掌握知识，擅长拆解复杂任务。",
+        "textEn": "Learners prefer to learn in a linear, step-by-step manner and master knowledge by following a logical sequence.",
+    },
+    "global": {
+        "labelCn": "综合型（B）",
+        "labelEn": "Global (B)",
+        "textCn": "学习者偏好先掌握整体框架再补充细节，常在关联不同信息时产生顿悟。",
+        "textEn": "Learners prefer to first grasp the overall framework and then fill in the details, often having aha moments.",
+    },
+}
+
+OFFICIAL_RESULT_NOTES = [
+    "ILS测评的是学习偏好，而非能力高低，不存在“好”与“坏”的风格。",
+    "学习风格会随年龄、经验和学习任务变化而调整。",
+    "使用ILS的核心目的是理解个体偏好，并采用更匹配的学习或教学策略。",
+]
+
 TRAIT_SUGGESTIONS = {
     "active": ["每学完一个小节，立刻做1-2道练习题进行应用。", "每周安排一次小组讨论，把重点内容讲给同伴听。"],
     "reflective": ["学习后留10分钟写复盘笔记，总结关键概念与错误点。", "在进入新章节前，先回顾上一章并整理疑问清单。"],

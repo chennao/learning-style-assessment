@@ -67,6 +67,7 @@
 
     <section v-else class="card result">
       <h2>测评结果</h2>
+      <p class="notice">{{ result.disclaimer }}</p>
       <p class="summary">{{ result.summary }}</p>
 
       <section class="overview-grid">
@@ -88,6 +89,21 @@
             ｜ A/B计数：{{ item.leftScore }}/{{ item.rightScore }}
             ｜ 计算：|{{ item.leftScore }}-{{ item.rightScore }}| = {{ item.scoreValue }}
           </small>
+          <details class="official-details">
+            <summary>展开查看官方解释（中英文）</summary>
+            <div class="official-grid">
+              <section>
+                <h4>{{ item.officialInterpretation.left.labelCn }}</h4>
+                <p>{{ item.officialInterpretation.left.textCn }}</p>
+                <small>{{ item.officialInterpretation.left.labelEn }}: {{ item.officialInterpretation.left.textEn }}</small>
+              </section>
+              <section>
+                <h4>{{ item.officialInterpretation.right.labelCn }}</h4>
+                <p>{{ item.officialInterpretation.right.textCn }}</p>
+                <small>{{ item.officialInterpretation.right.labelEn }}: {{ item.officialInterpretation.right.textEn }}</small>
+              </section>
+            </div>
+          </details>
         </article>
       </div>
 
@@ -95,6 +111,13 @@
         <h3>学习建议</h3>
         <ul>
           <li v-for="text in result.recommendations" :key="text">{{ text }}</li>
+        </ul>
+      </section>
+
+      <section class="official-notes">
+        <h3>官方说明</h3>
+        <ul>
+          <li v-for="note in result.resultNotes" :key="note">{{ note }}</li>
         </ul>
       </section>
 
@@ -115,7 +138,14 @@ const step = ref("start");
 const questions = ref([]);
 const currentPage = ref(0);
 const answersMap = ref({});
-const result = ref({ dimensions: [], recommendations: [], summary: "", strongestStyle: "" });
+const result = ref({
+  dimensions: [],
+  recommendations: [],
+  summary: "",
+  strongestStyle: "",
+  disclaimer: "",
+  resultNotes: [],
+});
 const errorMessage = ref("");
 
 const totalPages = computed(() => Math.ceil(questions.value.length / PAGE_SIZE));
@@ -206,7 +236,14 @@ function resetAssessment() {
   questions.value = [];
   currentPage.value = 0;
   answersMap.value = {};
-  result.value = { dimensions: [], recommendations: [], summary: "", strongestStyle: "" };
+  result.value = {
+    dimensions: [],
+    recommendations: [],
+    summary: "",
+    strongestStyle: "",
+    disclaimer: "",
+    resultNotes: [],
+  };
   errorMessage.value = "";
 }
 </script>

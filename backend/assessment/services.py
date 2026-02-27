@@ -1,4 +1,10 @@
-from assessment.data import QUESTIONS, TRAIT_EXPLANATIONS, TRAIT_SUGGESTIONS
+from assessment.data import (
+    OFFICIAL_INTERPRETATIONS,
+    OFFICIAL_RESULT_NOTES,
+    QUESTIONS,
+    TRAIT_EXPLANATIONS,
+    TRAIT_SUGGESTIONS,
+)
 
 
 def _normalize_answers(raw_answers: list[dict]) -> dict[int, str]:
@@ -56,47 +62,6 @@ def evaluate(raw_answers: list[dict]) -> dict:
 
     dimensions = []
     strongest = None
-
-    for item in dimension_scores.values():
-        left_score = item["leftScore"]
-        right_score = item["rightScore"]
-        dominant_label = item["leftLabel"] if left_score >= right_score else item["rightLabel"]
-        dominance = abs(left_score - right_score)
-        score_letter = "A" if left_score >= right_score else "B"
-        intensity = _intensity_meta(dominance)
-
-        result = {
-            **item,
-            "dominantLabel": dominant_label,
-            "dominance": dominance,
-            "scoreValue": dominance,
-            "scoreLetter": score_letter,
-            "officialScore": f"{dominance}{score_letter}",
-            "intensityLevel": intensity["level"],
-            "intensityLabel": intensity["label"],
-            "description": TRAIT_EXPLANATIONS[
-                "active"
-                if dominant_label == "活跃型"
-                else "reflective"
-                if dominant_label == "沉思型"
-                else "sensing"
-                if dominant_label == "感悟型"
-                else "intuitive"
-                if dominant_label == "直觉型"
-                else "visual"
-                if dominant_label == "视觉型"
-                else "verbal"
-                if dominant_label == "言语型"
-                else "sequential"
-                if dominant_label == "序列型"
-                else "global"
-            ],
-        }
-        dimensions.append(result)
-
-        if strongest is None or result["dominance"] > strongest["dominance"]:
-            strongest = result
-
     trait_map = {
         "活跃型": "active",
         "沉思型": "reflective",
@@ -108,6 +73,55 @@ def evaluate(raw_answers: list[dict]) -> dict:
         "综合型": "global",
     }
 
+    for item in dimension_scores.values():
+        left_score = item["leftScore"]
+        right_score = item["rightScore"]
+        dominant_label = item["leftLabel"] if left_score >= right_score else item["rightLabel"]
+        dominance = abs(left_score - right_score)
+        score_letter = "A" if left_score >= right_score else "B"
+        intensity = _intensity_meta(dominance)
+        dominant_trait = (
+            "active"
+            if dominant_label == "活跃型"
+            else "reflective"
+            if dominant_label == "沉思型"
+            else "sensing"
+            if dominant_label == "感悟型"
+            else "intuitive"
+            if dominant_label == "直觉型"
+            else "visual"
+            if dominant_label == "视觉型"
+            else "verbal"
+            if dominant_label == "言语型"
+            else "sequential"
+            if dominant_label == "序列型"
+            else "global"
+        )
+
+        left_trait = trait_map[item["leftLabel"]]
+        right_trait = trait_map[item["rightLabel"]]
+
+        result = {
+            **item,
+            "dominantLabel": dominant_label,
+            "dominance": dominance,
+            "scoreValue": dominance,
+            "scoreLetter": score_letter,
+            "officialScore": f"{dominance}{score_letter}",
+            "intensityLevel": intensity["level"],
+            "intensityLabel": intensity["label"],
+            "description": TRAIT_EXPLANATIONS[dominant_trait],
+            "officialInterpretation": {
+                "selected": OFFICIAL_INTERPRETATIONS[dominant_trait],
+                "left": OFFICIAL_INTERPRETATIONS[left_trait],
+                "right": OFFICIAL_INTERPRETATIONS[right_trait],
+            },
+        }
+        dimensions.append(result)
+
+        if strongest is None or result["dominance"] > strongest["dominance"]:
+            strongest = result
+
     top_trait_key = trait_map[strongest["dominantLabel"]] if strongest else "visual"
     recommendations = TRAIT_SUGGESTIONS[top_trait_key][:2]
 
@@ -118,5 +132,7 @@ def evaluate(raw_answers: list[dict]) -> dict:
             "strongestStyle": strongest["dominantLabel"] if strongest else "视觉型",
             "summary": f"你当前最突出的学习倾向是{strongest['dominantLabel']}（{strongest['officialScore']}，{strongest['intensityLabel']}），建议优先采用与该风格匹配的学习方法。" if strongest else "测评完成。",
             "recommendations": recommendations,
+            "resultNotes": OFFICIAL_RESULT_NOTES,
+            "disclaimer": "本测评反映的是当前学习偏好，不代表能力高低。",
         },
     }
