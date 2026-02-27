@@ -69,13 +69,25 @@
       <h2>测评结果</h2>
       <p class="summary">{{ result.summary }}</p>
 
+      <section class="overview-grid">
+        <article v-for="item in result.dimensions" :key="`overview-${item.dimension}`" class="overview-card">
+          <h3>{{ item.leftLabel }} / {{ item.rightLabel }}</h3>
+          <p class="overview-score">{{ item.officialScore }}</p>
+          <p>{{ item.dominantLabel }} · {{ item.intensityLabel }}</p>
+        </article>
+      </section>
+
       <ResultChart :dimensions="result.dimensions" />
 
       <div class="dimension-list">
         <article v-for="item in result.dimensions" :key="item.dimension" class="dimension-item">
           <h3>{{ item.leftLabel }} / {{ item.rightLabel }}：{{ item.dominantLabel }}</h3>
           <p>{{ item.description }}</p>
-          <small>分值：{{ item.leftLabel }} {{ item.leftScore }} - {{ item.rightLabel }} {{ item.rightScore }}</small>
+          <small>
+            官方分值：{{ item.officialScore }}（{{ item.intensityLabel }}）
+            ｜ A/B计数：{{ item.leftScore }}/{{ item.rightScore }}
+            ｜ 计算：|{{ item.leftScore }}-{{ item.rightScore }}| = {{ item.scoreValue }}
+          </small>
         </article>
       </div>
 
@@ -103,7 +115,7 @@ const step = ref("start");
 const questions = ref([]);
 const currentPage = ref(0);
 const answersMap = ref({});
-const result = ref({ dimensions: [], recommendations: [], summary: "" });
+const result = ref({ dimensions: [], recommendations: [], summary: "", strongestStyle: "" });
 const errorMessage = ref("");
 
 const totalPages = computed(() => Math.ceil(questions.value.length / PAGE_SIZE));
@@ -194,7 +206,7 @@ function resetAssessment() {
   questions.value = [];
   currentPage.value = 0;
   answersMap.value = {};
-  result.value = { dimensions: [], recommendations: [], summary: "" };
+  result.value = { dimensions: [], recommendations: [], summary: "", strongestStyle: "" };
   errorMessage.value = "";
 }
 </script>

@@ -113,6 +113,32 @@ button:disabled {
   margin: 8px 0 18px;
 }
 
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.overview-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  background: #f8fafc;
+}
+
+.overview-card h3,
+.overview-card p {
+  margin: 0;
+}
+
+.overview-score {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1d4ed8;
+  margin: 6px 0;
+}
+
 .dimension-list {
   margin-top: 12px;
 }
@@ -141,5 +167,9 @@ button:disabled {
 @media (max-width: 640px) {
   .card {
     padding: 16px;
+  }
+
+  .overview-grid {
+    grid-template-columns: 1fr;
   }
 }

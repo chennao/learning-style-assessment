@@ -11,6 +11,14 @@ def _normalize_answers(raw_answers: list[dict]) -> dict[int, str]:
     return answer_map
 
 
+def _intensity_meta(score_value: int) -> dict[str, str]:
+    if score_value <= 3:
+        return {"level": "weak", "label": "弱偏好"}
+    if score_value <= 7:
+        return {"level": "moderate", "label": "中等偏好"}
+    return {"level": "strong", "label": "强偏好"}
+
+
 def evaluate(raw_answers: list[dict]) -> dict:
     answer_map = _normalize_answers(raw_answers)
     expected_ids = {question["id"] for question in QUESTIONS}
@@ -54,11 +62,18 @@ def evaluate(raw_answers: list[dict]) -> dict:
         right_score = item["rightScore"]
         dominant_label = item["leftLabel"] if left_score >= right_score else item["rightLabel"]
         dominance = abs(left_score - right_score)
+        score_letter = "A" if left_score >= right_score else "B"
+        intensity = _intensity_meta(dominance)
 
         result = {
             **item,
             "dominantLabel": dominant_label,
             "dominance": dominance,
+            "scoreValue": dominance,
+            "scoreLetter": score_letter,
+            "officialScore": f"{dominance}{score_letter}",
+            "intensityLevel": intensity["level"],
+            "intensityLabel": intensity["label"],
             "description": TRAIT_EXPLANATIONS[
                 "active"
                 if dominant_label == "活跃型"
@@ -101,7 +116,7 @@ def evaluate(raw_answers: list[dict]) -> dict:
         "data": {
             "dimensions": dimensions,
             "strongestStyle": strongest["dominantLabel"] if strongest else "视觉型",
-            "summary": f"你当前最突出的学习倾向是{strongest['dominantLabel']}，建议优先采用与该风格匹配的学习方法。" if strongest else "测评完成。",
+            "summary": f"你当前最突出的学习倾向是{strongest['dominantLabel']}（{strongest['officialScore']}，{strongest['intensityLabel']}），建议优先采用与该风格匹配的学习方法。" if strongest else "测评完成。",
             "recommendations": recommendations,
         },
     }

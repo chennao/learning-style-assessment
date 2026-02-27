@@ -33,10 +33,21 @@ function render() {
   chart.setOption({
     tooltip: {
       trigger: "axis",
+      formatter: (params) => {
+        const target = params?.[0];
+        if (!target) {
+          return "";
+        }
+        const dimension = props.dimensions[target.dataIndex];
+        return `${dimension.leftLabel}/${dimension.rightLabel}<br/>官方分值：${dimension.officialScore}（${dimension.intensityLabel}）<br/>A/B计数：${dimension.leftScore}/${dimension.rightScore}`;
+      },
     },
     xAxis: {
       type: "category",
       data: labels,
+      axisLabel: {
+        formatter: (value, index) => `${value}\n${props.dimensions[index]?.officialScore || ""}`,
+      },
     },
     yAxis: {
       type: "value",
@@ -47,6 +58,11 @@ function render() {
       {
         data: values,
         type: "bar",
+        label: {
+          show: true,
+          position: "top",
+          formatter: (param) => props.dimensions[param.dataIndex]?.officialScore || "",
+        },
       },
     ],
   });
