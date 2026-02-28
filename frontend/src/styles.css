@@ -204,6 +204,14 @@ button:disabled {
   padding-top: 12px;
 }
 
+.result-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
 .error {
   color: #b91c1c;
   margin-top: 12px;
